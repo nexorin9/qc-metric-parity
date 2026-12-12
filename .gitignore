@@ -1,0 +1,32 @@
+# 运行时与本机环境
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 运行产物（对拍产物、运行库、日志）
+data/
+logs/
+out/
+reports/tmp/
+
+# 构建产物
+build/
+dist/
+*.egg-info/
+target/
+coverage/
+.next/
+.nuxt/
+
+# 临时文件
+*.log
+*.tmp
+*.temp
+
+# round 元数据（不应进入产品仓库）
+score.json

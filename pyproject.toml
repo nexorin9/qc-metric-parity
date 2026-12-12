@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qc-metric-parity"
+version = "0.1.0"
+description = "质控指标口径比对系统 —— 一条指标定义按两套口径各跑一遍，逐格比出差异与依据"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=1.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "openpyxl>=3.1",
+    "sqlglot>=20.0",
+    "PySide6>=6.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+qc-metric-parity = "qc_metric_parity.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qc_metric_parity = ["assets/icons/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

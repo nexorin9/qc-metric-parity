@@ -1,0 +1,10 @@
+# 质控指标口径比对系统 · 运行依赖
+# 说明：本机核验靶场与逐格对拍内核依赖 duckdb / pandas / numpy；
+# 桌面壳依赖 PySide6；导出 xlsx 依赖 openpyxl；SQL 方言转译依赖 sqlglot。
+duckdb>=1.0
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1
+sqlglot>=20.0
+PySide6>=6.5
+pytest>=8.0

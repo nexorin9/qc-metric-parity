@@ -1,0 +1,119 @@
+/* =============================================================================
+ * 质控指标口径比对系统 · 设计令牌（Web 侧同源导出）
+ *
+ * 唯一真源是 src/qc_metric_parity/theme.py 的 TOKENS 字典；本文件是它的
+ * CSS 自定义属性投影，供评审、审计与将来可能的 Web 外壳使用（改色请改
+ * theme.py 后重新执行 `python -m qc_metric_parity.theme --tokens-json`）。
+ *
+ * 取值依据：uis/UI_BASELINE.md §2 字体阶梯 / §3 间距栅格 / §4 色彩。
+ * ========================================================================== */
+
+:root {
+  /* --- 中性层（UI_BASELINE §4）--- */
+  --color-bg-page: #F7F8F8;
+  --color-bg-card: #FFFFFF;
+  --color-bg-subtle: #FAFBFB;
+  --color-bg-muted: #EEF1F3;
+  --color-bg-hover: #F1F4F6;
+  --color-bg-selected: #E8F0FD;
+  --color-border: #E3E7EA;
+  --color-border-strong: #C9D1D8;
+  --color-text-primary: #1A1F24;
+  --color-text-secondary: #5B6670;
+  --color-text-placeholder: #98A2AC;
+  --color-text-on-primary: #FFFFFF;
+
+  /* --- 主色（深蓝，只用于主按钮 / 选中态 / 焦点环）--- */
+  --color-primary: #175CD3;
+  --color-primary-hover: #1249B0;
+  --color-primary-pressed: #0F3C91;
+  --color-primary-disabled: #A9C0E8;
+  --color-ring: #175CD3;
+
+  /* --- 语义四色（状态专用，不得挪用为装饰）--- */
+  --color-danger: #B42318;
+  --color-danger-tint: #FDE7E4;
+  --color-warning: #B54708;
+  --color-warning-tint: #FDF0E3;
+  --color-success: #067647;
+  --color-success-tint: #E7F6EF;
+  --color-info: #175CD3;
+  --color-info-tint: #E8F0FD;
+  --color-neutral-tint: #F0F2F4;
+  --color-overlay: rgba(26, 31, 36, 0.45);
+
+  /* --- 字体（中文系统栈，不联网加载）---
+     字号在本文件用 rem 表达（Web 端规范，尊重浏览器字号偏好）；
+     桌面端真源 theme.py / tokens.json 用 px（Qt 原生单位），两者等值。 */
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Source Han Sans SC",
+               "Noto Sans CJK SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, ui-monospace, monospace;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --line-height-title: 1.25;
+  --line-height-body: 1.5;
+  --line-height-table: 1.35;
+
+  /* --- 间距（4px 基数 / 8px 主格）--- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* --- 圆角 --- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* --- 动效四档（只允许三处使用）--- */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-4: 320ms;
+  --easing-enter: cubic-bezier(.2, .8, .2, 1);
+  --easing-exit: cubic-bezier(.4, 0, 1, 1);
+
+  /* --- 尺寸 --- */
+  --hairline: 1px;
+  --focus-ring-width: 2px;
+  --control-height-md: 32px;
+  --control-height-xl: 44px;
+  --row-height: 32px;
+  --header-height: 40px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --sidebar-width: 240px;
+  --drawer-width: 380px;
+
+  /* --- 阴影（桌面端以 hairline 分层；此层为 Web 投影）--- */
+  --shadow-sm: 0 1px 2px rgba(26, 31, 36, 0.05);
+  --shadow-md: 0 4px 6px rgba(26, 31, 36, 0.10);
+  --shadow-lg: 0 10px 15px rgba(26, 31, 36, 0.12);
+}
+
+/* 降级：系统开启「减少动画」时，四档时长全部归零（UI_BASELINE §6）。
+   桌面端（PySide6）的等价实现见 src/qc_metric_parity/theme.py：
+   读取 QStyleHints.animationDuration()，为 0 时全部动效落到终态。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "metric_code": "QC-MR-DIAG-01",
+  "metric_name": "出院病人主诊断构成指标",
+  "period_type": "month",
+  "period": "2026-09",
+  "caliber_version": "hospital-2026.09",
+  "platform_caliber_version": "platform-2026.09",
+  "scope": "全院",
+  "sql_file": "metric_one.sql",
+  "dimensions": {
+    "enc_count": "出院人次",
+    "primary_diag_cnt": "主诊断命中例数",
+    "diag_ratio": "主诊断占比",
+    "long_stay_cnt": "超期住院例数",
+    "avg_stay_days": "平均住院日",
+    "transfer_in_cnt": "转入病例数"
+  },
+  "caliber_dimension_of": {
+    "enc_count": "exclude_rule",
+    "primary_diag_cnt": "numerator_event_def",
+    "diag_ratio": "numerator_event_def",
+    "long_stay_cnt": "denominator_window",
+    "avg_stay_days": "round_digits",
+    "transfer_in_cnt": null
+  },
+  "platform_column_aliases": {
+    "出院人次": "enc_count",
+    "出院病人数": "enc_count",
+    "病人出院人次": "enc_count",
+    "主诊断命中例数": "primary_diag_cnt",
+    "主诊断例数": "primary_diag_cnt",
+    "主诊断占比": "diag_ratio",
+    "主诊断构成比": "diag_ratio",
+    "超期住院例数": "long_stay_cnt",
+    "超期住院人次": "long_stay_cnt",
+    "平均住院日": "avg_stay_days",
+    "平均住院天数": "avg_stay_days",
+    "转入病例数": "transfer_in_cnt",
+    "转入例数": "transfer_in_cnt"
+  },
+  "caliber_vectors": {
+    "院方口径": {
+      "subject": "全部出院病例",
+      "numerator_event_def": "首页主诊断",
+      "denominator_window": "7",
+      "exclude_rule": "0",
+      "round_digits": "1",
+      "catalog_version": "I",
+      "data_source": "院方HIS只读视图"
+    },
+    "平台口径": {
+      "subject": "全部出院病例",
+      "numerator_event_def": "住院首诊",
+      "denominator_window": "3",
+      "exclude_rule": "1",
+      "round_digits": "2",
+      "catalog_version": "I",
+      "data_source": "平台公布库"
+    }
+  }
+}
